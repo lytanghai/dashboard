@@ -1,0 +1,467 @@
+
+:root {
+    --background: #0b1120;
+    --surface: #131d30;
+    --surface-light: #1b2940;
+    --border: #26364e;
+    --text: #e5edf8;
+    --muted: #8493aa;
+    --blue: #38bdf8;
+    --green: #34d399;
+    --red: #fb7185;
+    --yellow: #fbbf24;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: Inter, Arial, sans-serif;
+}
+
+.container {
+    max-width: 1250px;
+    margin: 0 auto;
+    padding: 40px 24px;
+}
+
+/* HEADER */
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 32px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--blue);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.brand-icon {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    background: #164e63;
+    border-radius: 8px;
+    color: white;
+}
+
+.header h1 {
+    font-size: 30px;
+    margin: 18px 0 8px;
+}
+
+.header p {
+    color: var(--muted);
+    margin: 0;
+}
+
+.instrument-badge,
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #17334a;
+    padding: 10px 15px;
+    border-radius: 8px;
+    color: var(--blue);
+    font-weight: 700;
+    font-size: 12px;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--green);
+    border-radius: 50%;
+}
+
+/* PANELS */
+
+.panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 26px;
+    margin-bottom: 26px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.section-heading h2 {
+    font-size: 20px;
+    margin: 7px 0 0;
+}
+
+.eyebrow {
+    font-size: 10px;
+    color: var(--blue);
+    letter-spacing: 1.7px;
+    font-weight: 800;
+}
+
+.badge {
+    background: #143b34;
+    color: var(--green);
+}
+
+.badge-danger {
+    background: #4b202e;
+    color: var(--red);
+}
+
+.badge-warning {
+    background: #493719;
+    color: var(--yellow);
+}
+
+/* FORM */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.form-group label {
+    color: #b6c4d8;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 13px;
+    color: var(--text);
+    background: #0b1425;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+}
+
+.form-group input:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px #38bdf820;
+}
+
+.form-group small {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.primary-button {
+    width: 100%;
+    margin-top: 26px;
+    padding: 15px;
+    background: #0284c7;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.primary-button:hover {
+    background: #0369a1;
+}
+
+.primary-button span {
+    margin-right: 8px;
+}
+
+.error-message {
+    margin-top: 20px;
+    color: var(--red);
+}
+
+/* LIQUIDATION RESULT */
+
+.liquidation-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 30px;
+    border: 1px solid #783044;
+    border-radius: 12px;
+    background: linear-gradient(
+        120deg,
+        #381c2a,
+        #211b30
+    );
+}
+
+.liquidation-card span {
+    color: #fda4af;
+    font-size: 13px;
+}
+
+.liquidation-card h1 {
+    margin: 12px 0;
+    color: var(--red);
+    font-size: 42px;
+}
+
+.liquidation-card p {
+    color: var(--muted);
+    margin: 0;
+    font-size: 12px;
+}
+
+.liquidation-icon {
+    display: grid;
+    place-items: center;
+    width: 65px;
+    height: 65px;
+    background: #672b3e;
+    color: var(--red);
+    font-size: 30px;
+    border-radius: 50%;
+}
+
+/* SUMMARY */
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin: 20px 0 28px;
+}
+
+.summary-card {
+    padding: 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+}
+
+.summary-card span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.summary-card h3 {
+    margin: 12px 0 0;
+    font-size: 21px;
+    overflow-wrap: anywhere;
+}
+
+.negative {
+    color: var(--red);
+}
+
+.positive {
+    color: var(--green);
+}
+
+/* ORDER TABLE */
+
+.order-panel {
+    margin-top: 25px;
+}
+
+.order-count {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    white-space: nowrap;
+    font-size: 13px;
+}
+
+thead {
+    background: var(--surface-light);
+}
+
+th {
+    color: var(--muted);
+    text-align: left;
+    padding: 15px;
+    font-weight: 600;
+}
+
+td {
+    padding: 15px;
+    border-bottom: 1px solid var(--border);
+}
+
+tbody tr:hover {
+    background: #1b2940;
+}
+
+.buy-badge {
+    padding: 5px 9px;
+    border-radius: 5px;
+    background: #123d32;
+    color: var(--green);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.sell-badge {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 6px;
+    background: rgba(239, 68, 68, 0.12);
+    color: #ef4444;
+    font-weight: 700;
+    font-size: 12px;
+}
+
+.buy-badge {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 6px;
+    background: rgba(34, 197, 94, 0.12);
+    color: #22c55e;
+    font-weight: 700;
+    font-size: 12px;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 2;
+}
+
+.direction-select-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.direction-select {
+    width: 100%;
+    padding: 13px 42px 13px 15px;
+
+    appearance: none;
+    -webkit-appearance: none;
+
+    border: 1px solid #334155;
+    border-radius: 10px;
+
+    background-color: #0f172a;
+    color: #22c55e;
+
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+
+    cursor: pointer;
+    outline: none;
+
+    transition: all 0.2s ease;
+}
+
+/* Custom dropdown arrow */
+.direction-select-wrapper::after {
+    content: "⌄";
+
+    position: absolute;
+    right: 15px;
+    top: 50%;
+
+    transform: translateY(-60%);
+
+    color: #94a3b8;
+    font-size: 20px;
+
+    pointer-events: none;
+}
+
+/* Focus */
+.direction-select:focus {
+    border-color: #64748b;
+    box-shadow: 0 0 0 3px rgba(100, 116, 139, 0.15);
+}
+
+/* Dropdown options */
+.direction-select option {
+    background: #0f172a;
+    color: #ffffff;
+    padding: 12px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    .form-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .container {
+        padding: 22px 14px;
+    }
+
+    .header {
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .header h1 {
+        font-size: 23px;
+    }
+
+    .instrument-badge {
+        font-size: 10px;
+    }
+
+    .form-grid,
+    .summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .panel {
+        padding: 18px;
+    }
+
+    .liquidation-card {
+        padding: 20px;
+    }
+
+    .liquidation-card h1 {
+        font-size: 32px;
+    }
+
+    .liquidation-icon {
+        width: 45px;
+        height: 45px;
+    }
+}
