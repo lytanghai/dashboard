@@ -7,6 +7,7 @@ public record GridOrderResult(
         BigDecimal entryPrice,
         BigDecimal lotSize,
         BigDecimal floatingPnl,
-        BigDecimal usedMargin
+        BigDecimal usedMargin,
+        BigDecimal futurePnl
 ) {
 }

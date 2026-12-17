@@ -98,6 +98,19 @@
                 </div>
 
                 <div class="form-group">
+                    <label for="futurePrice">Future Target Price (USD)</label>
+
+                    <input type="number"
+                           id="futurePrice"
+                           step="0.01"
+                           min="0.01"
+                           th:field="*{futurePrice}"
+                           placeholder="Example: 4000">
+
+                    <small>Optional. Calculate projected P/L at your target price.</small>
+                </div>
+
+                <div class="form-group">
                     <label>Lot Size Per Order</label>
 
                     <input type="number"
@@ -270,6 +283,77 @@
             </div>
 
         </div>
+        <!-- FUTURE PRICE SCENARIO -->
+        <div class="panel future-panel"
+             th:if="${result.futurePrice != null}">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">PRICE PROJECTION</span>
+                    <h2>Future Price Scenario</h2>
+                </div>
+
+                <span class="badge badge-warning">SIMULATED</span>
+            </div>
+
+            <div class="summary-grid">
+
+                <div class="summary-card">
+                    <span>Future Target Price</span>
+                    <h3 th:text="${'$' + #numbers.formatDecimal(result.futurePrice, 1, 'COMMA', 2, 'POINT')}"></h3>
+                </div>
+
+                <div class="summary-card">
+                    <span>Projected Total P/L</span>
+                    <h3 th:text="${'$' + #numbers.formatDecimal(result.futureTotalPnl, 1, 'COMMA', 2, 'POINT')}"
+                        th:classappend="${result.futureTotalPnl.signum() >= 0} ? ' positive' : ' negative'">
+                    </h3>
+                </div>
+
+                <div class="summary-card">
+                    <span>Projected Equity</span>
+                    <h3 th:text="${'$' + #numbers.formatDecimal(result.futureEquity, 1, 'COMMA', 2, 'POINT')}"></h3>
+                </div>
+
+            </div>
+
+            <div class="table-wrapper">
+
+                <table>
+                    <thead>
+                    <tr>
+                        <th>Order</th>
+                        <th>Entry Price</th>
+                        <th>Lot</th>
+                        <th>Projected P/L</th>
+                    </tr>
+                    </thead>
+
+                    <tbody>
+                    <tr th:each="order : ${result.orders}">
+
+                        <td th:text="'#' + ${order.orderNumber}"></td>
+
+                        <td th:text="${'$' + #numbers.formatDecimal(order.entryPrice, 1, 'COMMA', 2, 'POINT')}"></td>
+
+                        <td th:text="${#numbers.formatDecimal(order.lotSize, 1, 'COMMA', 2, 'POINT')}"></td>
+
+                        <td th:text="${order.futurePnl != null ? '$' + #numbers.formatDecimal(order.futurePnl, 1, 'COMMA', 2, 'POINT') : '-'}"
+                            th:classappend="${order.futurePnl != null && order.futurePnl.signum() >= 0} ? ' positive' : ' negative'">
+                        </td>
+
+                    </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <small>
+                Projection assumes all simulated positions remain open until the target price.
+            </small>
+
+        </div>
 
 
         <!-- ORDER HISTORY -->
@@ -349,6 +433,8 @@
     const directionSelect = document.getElementById("direction");
 
     function updateDirectionColor() {
+        if (!directionSelect) return;
+
         if (directionSelect.value === "BUY") {
             directionSelect.style.color = "#22c55e";
             directionSelect.style.borderColor = "#22c55e";
@@ -358,7 +444,8 @@
         }
     }
 
-    directionSelect.addEventListener("change", updateDirectionColor);
-
-    updateDirectionColor();
+    if (directionSelect) {
+        directionSelect.addEventListener("change", updateDirectionColor);
+        updateDirectionColor();
+    }
 </script>

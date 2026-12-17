@@ -214,12 +214,15 @@ public class GridStrategyService {
     /**
      * Build the final simulation result.
      */
+
+
     private GridSimulationResult buildResult(
             GridSimulationRequest request,
             List<BigDecimal> entries,
             BigDecimal finalPrice,
             boolean stopOutReached,
-            String message) {
+            String message
+    ) {
 
         List<GridOrderResult> orderResults = new ArrayList<>();
 
@@ -228,10 +231,17 @@ public class GridStrategyService {
         BigDecimal totalLots = BigDecimal.ZERO;
         BigDecimal weightedEntry = BigDecimal.ZERO;
 
+        BigDecimal futureTotalPnl = BigDecimal.ZERO;
+        BigDecimal futurePrice = request.getFuturePrice();
+
+        boolean hasFuturePrice = futurePrice != null
+                && futurePrice.compareTo(BigDecimal.ZERO) > 0;
+
         int orderNumber = 1;
 
         for (BigDecimal entry : entries) {
 
+            // 1. Calculate current floating P/L
             BigDecimal orderPnl = calculateFloatingPnl(
                     finalPrice,
                     entry,
@@ -240,19 +250,39 @@ public class GridStrategyService {
                     request.getDirection()
             );
 
+            // 2. Calculate order margin
             BigDecimal orderMargin = entry
                     .multiply(request.getLotSize())
                     .multiply(request.getContractSize())
                     .divide(request.getLeverage(), SCALE, ROUNDING);
 
+            // 3. Calculate future P/L (only once per order)
+            BigDecimal orderFuturePnl = null;
+
+            if (hasFuturePrice) {
+
+                orderFuturePnl = calculateFloatingPnl(
+                        futurePrice,
+                        entry,
+                        request.getLotSize(),
+                        request.getContractSize(),
+                        request.getDirection()
+                );
+
+                futureTotalPnl = futureTotalPnl.add(orderFuturePnl);
+            }
+
+            // 4. Build individual order result
             orderResults.add(new GridOrderResult(
                     orderNumber,
                     entry,
                     request.getLotSize(),
                     orderPnl,
-                    orderMargin
+                    orderMargin,
+                    orderFuturePnl
             ));
 
+            // 5. Accumulate current account statistics
             totalPnl = totalPnl.add(orderPnl);
             totalMargin = totalMargin.add(orderMargin);
             totalLots = totalLots.add(request.getLotSize());
@@ -264,6 +294,7 @@ public class GridStrategyService {
             orderNumber++;
         }
 
+        // 6. Current account calculations
         BigDecimal equity = request.getBalance().add(totalPnl);
 
         BigDecimal freeMargin = equity.subtract(totalMargin);
@@ -282,6 +313,14 @@ public class GridStrategyService {
                     .divide(totalMargin, SCALE, ROUNDING);
         }
 
+        // 7. Future account calculations
+        BigDecimal futureEquity = null;
+
+        if (hasFuturePrice) {
+            futureEquity = request.getBalance().add(futureTotalPnl);
+        }
+
+        // 8. Return simulation result
         return new GridSimulationResult(
                 request.getBalance(),
                 stopOutReached ? finalPrice : null,
@@ -289,6 +328,10 @@ public class GridStrategyService {
                 totalLots,
                 averageEntryPrice,
                 totalPnl,
+                hasFuturePrice ? futureTotalPnl : null,
+                futurePrice,
+                hasFuturePrice ? futureTotalPnl : null,
+                futureEquity,
                 equity,
                 totalMargin,
                 freeMargin,
@@ -298,4 +341,6 @@ public class GridStrategyService {
                 orderResults
         );
     }
+
+
 }
