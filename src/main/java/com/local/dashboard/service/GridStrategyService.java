@@ -14,8 +14,7 @@ import java.util.List;
 public class GridStrategyService {
 
     private static final int SCALE = 10;
-    private static final RoundingMode ROUNDING =
-            RoundingMode.HALF_UP;
+    private static final RoundingMode ROUNDING = RoundingMode.HALF_UP;
 
     /**
      * Main simulation method.
@@ -30,7 +29,6 @@ public class GridStrategyService {
         boolean isBuy = isBuy(request);
 
         while (true) {
-
             // Open a new order at the current grid price.
             entries.add(currentPrice);
 
@@ -42,8 +40,7 @@ public class GridStrategyService {
             // Calculate liquidation price using current open positions.
             BigDecimal usedMargin = calculateUsedMargin(request, entries);
 
-            BigDecimal liquidationPrice =
-                    calculateLiquidationPrice(request, entries, usedMargin);
+            BigDecimal liquidationPrice = calculateLiquidationPrice(request, entries, usedMargin);
 
             // Check whether liquidation happens before reaching
             // the next grid level.
@@ -111,34 +108,6 @@ public class GridStrategyService {
                 .multiply(lotSize)
                 .multiply(contractSize);
     }
-
-    /**
-     * Calculate total floating P/L for all open positions.
-     */
-    private BigDecimal calculateTotalFloatingPnl(
-            GridSimulationRequest request,
-            List<BigDecimal> entries,
-            BigDecimal currentPrice
-    ) {
-
-        BigDecimal totalPnl = BigDecimal.ZERO;
-
-        for (BigDecimal entry : entries) {
-
-            BigDecimal pnl = calculateFloatingPnl(
-                    currentPrice,
-                    entry,
-                    request.getLotSize(),
-                    request.getContractSize(),
-                    request.getDirection()
-            );
-
-            totalPnl = totalPnl.add(pnl);
-        }
-
-        return totalPnl;
-    }
-
     /**
      * Calculate used margin.
      *
@@ -188,15 +157,9 @@ public class GridStrategyService {
         BigDecimal weightedEntry = BigDecimal.ZERO;
 
         for (BigDecimal entry : entries) {
-
-            BigDecimal volume = request.getLotSize()
-                    .multiply(request.getContractSize());
-
+            BigDecimal volume = request.getLotSize().multiply(request.getContractSize());
             totalVolume = totalVolume.add(volume);
-
-            weightedEntry = weightedEntry.add(
-                    entry.multiply(volume)
-            );
+            weightedEntry = weightedEntry.add(entry.multiply(volume));
         }
 
         BigDecimal stopOutEquity = usedMargin
@@ -206,19 +169,15 @@ public class GridStrategyService {
         BigDecimal numerator;
 
         if (isBuy(request)) {
-
             // BUY liquidation price:
             // (Stop-out Equity - Balance + Weighted Entry) / Volume
-
             numerator = stopOutEquity
                     .subtract(request.getBalance())
                     .add(weightedEntry);
 
         } else {
-
             // SELL liquidation price:
             // (Balance + Weighted Entry - Stop-out Equity) / Volume
-
             numerator = request.getBalance()
                     .add(weightedEntry)
                     .subtract(stopOutEquity);
@@ -238,17 +197,14 @@ public class GridStrategyService {
             BigDecimal liquidationPrice,
             BigDecimal currentPrice,
             BigDecimal nextPrice,
-            boolean isBuy
-    ) {
+            boolean isBuy) {
 
         if (isBuy) {
-
             // BUY positions lose money when price falls.
             return liquidationPrice.compareTo(currentPrice) <= 0
                     && liquidationPrice.compareTo(nextPrice) >= 0;
 
         } else {
-
             // SELL positions lose money when price rises.
             return liquidationPrice.compareTo(currentPrice) >= 0
                     && liquidationPrice.compareTo(nextPrice) <= 0;
@@ -299,7 +255,6 @@ public class GridStrategyService {
 
             totalPnl = totalPnl.add(orderPnl);
             totalMargin = totalMargin.add(orderMargin);
-
             totalLots = totalLots.add(request.getLotSize());
 
             weightedEntry = weightedEntry.add(
