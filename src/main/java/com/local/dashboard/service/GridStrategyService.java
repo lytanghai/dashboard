@@ -150,8 +150,7 @@ public class GridStrategyService {
     private BigDecimal calculateLiquidationPrice(
             GridSimulationRequest request,
             List<BigDecimal> entries,
-            BigDecimal usedMargin
-    ) {
+            BigDecimal usedMargin) {
 
         BigDecimal totalVolume = BigDecimal.ZERO;
         BigDecimal weightedEntry = BigDecimal.ZERO;

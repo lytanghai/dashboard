@@ -1,7 +1,10 @@
 package com.local.dashboard.model;
 
+import lombok.Data;
+
 import java.math.BigDecimal;
 
+@Data
 public class GridSimulationRequest {
 
     private String direction = "BUY";
@@ -14,84 +17,4 @@ public class GridSimulationRequest {
     private BigDecimal leverage = new BigDecimal("500");
     private BigDecimal stopOutLevel = BigDecimal.ZERO;
     private Integer maxOrders = 10000;
-
-    public String getDirection() {
-        return direction;
-    }
-
-    public void setDirection(String direction) {
-        this.direction = direction;
-    }
-
-    public BigDecimal getBalance() {
-        return balance;
-    }
-
-    public void setBalance(BigDecimal balance) {
-        this.balance = balance;
-    }
-
-    public BigDecimal getInitialPrice() {
-        return initialPrice;
-    }
-
-    public void setInitialPrice(BigDecimal initialPrice) {
-        this.initialPrice = initialPrice;
-    }
-
-    public BigDecimal getLotSize() {
-        return lotSize;
-    }
-
-    public void setLotSize(BigDecimal lotSize) {
-        this.lotSize = lotSize;
-    }
-
-    public BigDecimal getGridInterval() {
-        return gridInterval;
-    }
-
-    public void setGridInterval(BigDecimal gridInterval) {
-        this.gridInterval = gridInterval;
-    }
-
-    public BigDecimal getContractSize() {
-        return contractSize;
-    }
-
-    public void setContractSize(BigDecimal contractSize) {
-        this.contractSize = contractSize;
-    }
-
-    public BigDecimal getLeverage() {
-        return leverage;
-    }
-
-    public void setLeverage(BigDecimal leverage) {
-        this.leverage = leverage;
-    }
-
-    public BigDecimal getStopOutLevel() {
-        return stopOutLevel;
-    }
-
-    public void setStopOutLevel(BigDecimal stopOutLevel) {
-        this.stopOutLevel = stopOutLevel;
-    }
-
-    public Integer getMaxOrders() {
-        return maxOrders;
-    }
-
-    public void setMaxOrders(Integer maxOrders) {
-        this.maxOrders = maxOrders;
-    }
-
-    public BigDecimal getFuturePrice() {
-        return futurePrice;
-    }
-
-    public void setFuturePrice(BigDecimal futurePrice) {
-        this.futurePrice = futurePrice;
-    }
 }
