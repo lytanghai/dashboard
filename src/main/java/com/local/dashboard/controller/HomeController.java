@@ -28,7 +28,6 @@ public class HomeController {
             @RequestParam(required = false) String category,
             Model model) {
 
-
         List<LibraryItem> items =  devDashboardService.readLibraryTitle();
 
         model.addAttribute("items", items);

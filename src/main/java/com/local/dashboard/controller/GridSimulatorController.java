@@ -13,8 +13,7 @@ public class GridSimulatorController {
 
     private final GridStrategyService gridStrategyService;
 
-    public GridSimulatorController(
-            GridStrategyService gridStrategyService) {
+    public GridSimulatorController(GridStrategyService gridStrategyService) {
         this.gridStrategyService = gridStrategyService;
     }
 

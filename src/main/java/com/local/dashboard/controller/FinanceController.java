@@ -24,17 +24,13 @@ public class FinanceController {
     // Thymeleaf dashboard
     @GetMapping("/home")
     public String financeDashboard(Model model) throws IOException {
-
         YearMonth currentMonth = YearMonth.now();
-
-        FinanceResponseDto response =
-                financeService.queryCsvRecords(currentMonth.toString());
 
         model.addAttribute("categories", Category.values());
         model.addAttribute("types", Type.values());
         model.addAttribute("currencies", Currency.values());
 
-        model.addAttribute("financeResponse", response);
+        model.addAttribute("financeResponse", financeService.queryCsvRecords(currentMonth.toString()));
         model.addAttribute("currentMonthValue", currentMonth.toString());
 
         return "finance";
@@ -43,9 +39,7 @@ public class FinanceController {
     // Query monthly CSV records
     @GetMapping("/query")
     @ResponseBody
-    public FinanceResponseDto query(
-            @RequestParam(required = false) String month) throws IOException {
-
+    public FinanceResponseDto query(@RequestParam(required = false) String month) throws IOException {
         YearMonth selectedMonth = (month == null || month.isBlank())
                 ? YearMonth.now()
                 : YearMonth.parse(month);
@@ -56,22 +50,18 @@ public class FinanceController {
     // Create
     @PostMapping("/create")
     @ResponseBody
-    public void create(
-            @RequestBody FinanceRecordReqDto financeRecordReqDto,
-            @RequestParam(required = false) String month)
+    public void create(@RequestBody FinanceRecordReqDto financeRecordReqDto,
+                       @RequestParam(required = false) String month)
             throws IOException {
-
         financeService.createNewRecord(financeRecordReqDto, month);
     }
 
     // Update
     @PostMapping("/update")
     @ResponseBody
-    public void update(
-            @RequestBody FinanceRecordReqDto financeRecordReqDto,
-            @RequestParam(required = false) String month)
+    public void update(@RequestBody FinanceRecordReqDto financeRecordReqDto,
+                       @RequestParam(required = false) String month)
             throws IOException {
-
         financeService.updateRecord(financeRecordReqDto, month);
     }
 

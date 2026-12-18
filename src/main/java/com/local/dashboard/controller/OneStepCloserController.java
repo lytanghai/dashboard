@@ -34,7 +34,7 @@ public class OneStepCloserController {
 
         OscListFilterRequest req = new OscListFilterRequest();
 
-        ResponseBuilderUtils<OscResponse>  response = oneStepCloserService.list(req);
+        ResponseBuilderUtils<OscResponse> response = oneStepCloserService.list(req);
 
         model.addAttribute("response", response);
 

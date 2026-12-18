@@ -29,8 +29,7 @@ public class EventController {
 
     @GetMapping("/api/events")
     @ResponseBody
-    public List<EventItem> getEvents(
-            @RequestParam(required = false) String date) {
+    public List<EventItem> getEvents(@RequestParam(required = false) String date) {
         return eventService.getEvents(date);
     }
 

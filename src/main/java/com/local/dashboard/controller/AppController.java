@@ -23,8 +23,7 @@ public class AppController {
     private LibraryService libraryService;
 
     @PostMapping
-    public ResponseEntity<LibraryItem> createItem(
-            @RequestBody LibraryItem item) {
+    public ResponseEntity<LibraryItem> createItem(@RequestBody LibraryItem item) {
 
         LibraryItem savedItem = libraryService.create(item);
 
@@ -34,13 +33,9 @@ public class AppController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<LibraryItem> updateItem(
-            @PathVariable String id,
-            @RequestBody LibraryItem item) {
-
-        LibraryItem updatedItem = libraryService.update(id, item);
-
-        return ResponseEntity.ok(updatedItem);
+    public ResponseEntity<LibraryItem> updateItem(@PathVariable String id,
+                                                  @RequestBody LibraryItem item) {
+        return ResponseEntity.ok(libraryService.update(id, item));
     }
 
     // DELETE
